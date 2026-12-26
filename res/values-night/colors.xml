@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cùng bố cục đó khi máy để nền tối. -->
+<resources>
+    <color name="page">#120D22</color>
+    <color name="page_top">#171030</color>
+    <color name="card_head">#2B2249</color>
+    <color name="card_body">#1D1733</color>
+    <color name="line">#342B52</color>
+    <color name="ink">#EFEBFA</color>
+    <color name="ink_soft">#ADA5C6</color>
+    <color name="violet">#BDA8FF</color>
+    <color name="violet_soft">#33285A</color>
+    <color name="action">#CDB5FF</color>
+    <color name="press">#33BDA8FF</color>
+    <color name="shadow">#000000</color>
+    <color name="yes_bg">#17351F</color>
+    <color name="yes_icon">#1E8A2E</color>
+    <color name="yes_text">#A9E7B5</color>
+    <color name="no_bg">#432D10</color>
+    <color name="no_icon">#B8620A</color>
+    <color name="no_text">#FFD8A3</color>
+    <color name="unknown_bg">#352E4C</color>
+    <color name="unknown_icon">#7A7592</color>
+    <color name="unknown_text">#D2CDE3</color>
+    <color name="switch_on">#8358EE</color>
+    <color name="switch_off">#4B4367</color>
+    <color name="dusk_0">#261E6A</color>
+    <color name="dusk_1">#2C2073</color>
+    <color name="dusk_2">#2F2378</color>
+    <color name="dusk_3">#32267A</color>
+    <color name="dusk_4">#292061</color>
+    <color name="dusk_5">#1E1642</color>
+</resources>

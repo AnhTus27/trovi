@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="check"
+        android:enabled="true"
+        android:icon="@drawable/ic_check"
+        android:shortcutShortLabel="@string/check"
+        android:shortcutLongLabel="@string/check">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="io.github.mrshin0212.trovi"
+            android:targetClass="io.github.mrshin0212.trovi.CheckActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="voice"
+        android:enabled="true"
+        android:icon="@drawable/ic_voice"
+        android:shortcutShortLabel="@string/voice"
+        android:shortcutLongLabel="@string/voice">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="io.github.mrshin0212.trovi"
+            android:targetClass="io.github.mrshin0212.trovi.VoiceActivity" />
+    </shortcut>
+</shortcuts>

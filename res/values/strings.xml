@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Trovi</string>
+    <string name="check">Kiểm tra</string>
+    <string name="voice">Gọi bằng giọng nói</string>
+    <string name="back">Quay lại</string>
+    <string name="more">Thêm</string>
+    <string name="call">Gọi Gemini ngay</string>
+</resources>

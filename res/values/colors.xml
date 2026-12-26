@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bảng màu chung của hai màn hình. -->
+<resources>
+    <color name="page">#E6E3F8</color>
+    <color name="page_top">#D5D0F0</color>
+    <color name="card_head">#EBE7F8</color>
+    <color name="card_body">#FBFAFD</color>
+    <color name="line">#DFDDEA</color>
+    <color name="ink">#1D1130</color>
+    <color name="ink_soft">#5C5670</color>
+    <color name="violet">#4E18C6</color>
+    <color name="violet_soft">#EAE5F9</color>
+    <color name="action">#6200B2</color>
+    <color name="press">#1F4E18C6</color>
+    <color name="shadow">#5B3FBF</color>
+    <color name="yes_bg">#E0F3E0</color>
+    <color name="yes_icon">#18A316</color>
+    <color name="yes_text">#005600</color>
+    <color name="no_bg">#FCE8CF</color>
+    <color name="no_icon">#C96500</color>
+    <color name="no_text">#6E3400</color>
+    <color name="unknown_bg">#E1DFEC</color>
+    <color name="unknown_icon">#858599</color>
+    <color name="unknown_text">#484459</color>
+    <color name="switch_on">#7544E2</color>
+    <color name="switch_off">#C9C4DC</color>
+    <color name="dusk_0">#261E6A</color>
+    <color name="dusk_1">#2C2073</color>
+    <color name="dusk_2">#332582</color>
+    <color name="dusk_3">#4A36A4</color>
+    <color name="dusk_4">#7163BE</color>
+    <color name="dusk_5">#B8B0E3</color>
+</resources>

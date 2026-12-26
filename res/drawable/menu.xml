@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chừa mép phải để bảng chọn không dính vào cạnh màn hình. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android" android:insetRight="8dp">
+    <shape android:shape="rectangle">
+        <solid android:color="@color/card_body" />
+        <corners android:radius="14dp" />
+    </shape>
+</inset>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Micro và một tia sáng, nằm trong vòng an toàn bán kính 33 quanh tâm (54, 54). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M42,39 a9,9 0 0 1 18,0 v14 a9,9 0 0 1 -18,0 z" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="4" android:strokeLineCap="round"
+        android:pathData="M35,52 a16,16 0 0 0 32,0 M51,68 v9 M43,78 h16" />
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M72,27 q1,8 9,9 q-8,1 -9,9 q-1,-8 -9,-9 q8,-1 9,-9 z" />
+</vector>
