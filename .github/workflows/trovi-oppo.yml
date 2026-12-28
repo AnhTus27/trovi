@@ -135,4 +135,4 @@ jobs:
       - name: Dang APK
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "oppo-${{ github.run_number }}" out/*.apk --title "Bo Oi ${{ github.run_number }}" --notes "Ban cho Oppo ColorOS noi dia"
+        run: gh release create "oppo-${{ github.run_number }}" out/*.apk --title "Tiểu Bối ${{ github.run_number }}" --notes "Ban cho Oppo ColorOS noi dia"
