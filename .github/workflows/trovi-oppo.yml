@@ -1,4 +1,4 @@
-name: Build Trovi Oppo
+name: Build Breeno Oppo
 on: workflow_dispatch
 permissions:
   contents: write
@@ -109,10 +109,30 @@ jobs:
           for f in pathlib.Path(S).glob('*.java'):
               t=f.read_text(encoding='utf-8')
               f.write_text(re.sub(r'"[^"\n]*"', lambda x: x.group(0).replace('Trovi','Breeno Oppo'), t), encoding='utf-8')
+
+          # Icon moi va ten moi
+          pathlib.Path('res/drawable/ic_bg.xml').write_text('''<?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+              <gradient android:angle="315" android:startColor="#FF17C3B2" android:endColor="#FF14336B" />
+          </shape>
+          ''', encoding='utf-8')
+          pathlib.Path('res/drawable/ic_fg.xml').write_text('''<?xml version="1.0" encoding="utf-8"?>
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="108dp" android:height="108dp"
+              android:viewportWidth="108" android:viewportHeight="108">
+              <path android:strokeColor="#FFFFFFFF" android:strokeWidth="6" android:strokeLineCap="round"
+                  android:pathData="M32,50 v10 M43,43 v24 M54,34 v42 M65,46 v20 M76,51 v8" />
+              <path android:fillColor="#FFFFD166"
+                  android:pathData="M71,26 q1,7 8,8 q-7,1 -8,8 q-1,-7 -8,-8 q7,-1 8,-8 z" />
+          </vector>
+          ''', encoding='utf-8')
+          for f in [pathlib.Path('res/values/strings.xml'), *pathlib.Path(S).glob('*.java')]:
+              f.write_text(f.read_text(encoding='utf-8').replace('Breeno Oppo','Bố Ơi'), encoding='utf-8')
+          sub(m,'android:versionName="1.7-oppo2"','android:versionName="1.7-oppo3"')
           PY
       - name: Dung APK
         run: bash build.sh
       - name: Dang APK
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "oppo-${{ github.run_number }}" out/*.apk --title "Trovi Oppo ${{ github.run_number }}" --notes "Ban cho Oppo ColorOS noi dia"
+        run: gh release create "oppo-${{ github.run_number }}" out/*.apk --title "Bo Oi ${{ github.run_number }}" --notes "Ban cho Oppo ColorOS noi dia"
