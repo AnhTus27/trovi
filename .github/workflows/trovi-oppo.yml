@@ -40,6 +40,75 @@ jobs:
           sub(c,'Hi, Jovi','小布小布')
           sub(c,'"com.vivo.agent", ""','"com.heytap.speechassist", ""')
           sub(c,'"com.vivo.ai.copilot", ""','"com.coloros.speechassist", ""')
+
+          # Dong Breeno (nut Back cua tro nang) truoc khi mo Gemini
+          pathlib.Path(S+'Closer.java').write_text('''package io.github.mrshin0212.trovi;
+
+          import android.accessibilityservice.AccessibilityService;
+          import android.view.accessibility.AccessibilityEvent;
+
+          /** Chi dung de bam Back cho Breeno dong lai; khong doc noi dung man hinh. */
+          public class Closer extends AccessibilityService {
+              private static Closer on;
+
+              static boolean back() {
+                  return on != null && on.performGlobalAction(GLOBAL_ACTION_BACK);
+              }
+
+              @Override
+              protected void onServiceConnected() {
+                  on = this;
+              }
+
+              @Override
+              public void onDestroy() {
+                  on = null;
+                  super.onDestroy();
+              }
+
+              @Override
+              public void onAccessibilityEvent(AccessibilityEvent event) { }
+
+              @Override
+              public void onInterrupt() { }
+          }
+          ''', encoding='utf-8')
+          pathlib.Path('res/xml/closer.xml').write_text('''<?xml version="1.0" encoding="utf-8"?>
+          <accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+              android:accessibilityFeedbackType="feedbackGeneric"
+              android:canRetrieveWindowContent="false" />
+          ''', encoding='utf-8')
+          sub(m,'    </application>','''        <service
+                      android:name=".Closer"
+                      android:exported="true"
+                      android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+                      <intent-filter>
+                          <action android:name="android.accessibilityservice.AccessibilityService" />
+                      </intent-filter>
+                      <meta-data
+                          android:name="android.accessibilityservice"
+                          android:resource="@xml/closer" />
+                  </service>
+              </application>''')
+          w=S+'Watch.java'
+          sub(w,'''    private void call() {
+                  long asked''','''    private void call() {
+                  handler.postDelayed(this::openGemini, Closer.back() ? 600 : 0);
+              }
+
+              private void openGemini() {
+                  long asked''')
+          sub(v,'        keep = vivo.row(','''        vivo.row(R.drawable.ic_power, "Tự đóng Breeno (Trợ năng)", () -> openFirst("Bật Trovi trong mục Trợ năng",
+                          new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)));
+                  keep = vivo.row(''')
+          sub(m,'android:versionName="1.7-oppo"','android:versionName="1.7-oppo2"')
+
+          # Doi ten hien thi
+          import re
+          sub('res/values/strings.xml','<string name="app_name">Trovi</string>','<string name="app_name">Breeno Oppo</string>')
+          for f in pathlib.Path(S).glob('*.java'):
+              t=f.read_text(encoding='utf-8')
+              f.write_text(re.sub(r'"[^"\n]*"', lambda x: x.group(0).replace('Trovi','Breeno Oppo'), t), encoding='utf-8')
           PY
       - name: Dung APK
         run: bash build.sh
