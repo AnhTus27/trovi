@@ -127,12 +127,12 @@ jobs:
           </vector>
           ''', encoding='utf-8')
           for f in [pathlib.Path('res/values/strings.xml'), *pathlib.Path(S).glob('*.java')]:
-              f.write_text(f.read_text(encoding='utf-8').replace('Breeno Oppo','Bố Ơi'), encoding='utf-8')
-          sub(m,'android:versionName="1.7-oppo2"','android:versionName="1.7-oppo3"')
+              f.write_text(f.read_text(encoding='utf-8').replace('Breeno Oppo','Tiểu Bối'), encoding='utf-8')
+          sub(m,'android:versionName="1.7-oppo2"','android:versionName="1.7-oppo4"')
           PY
       - name: Dung APK
         run: bash build.sh
       - name: Dang APK
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "oppo-${{ github.run_number }}" out/*.apk --title "Tiểu Bối ${{ github.run_number }}" --notes "Ban cho Oppo ColorOS noi dia"
+        run: gh release create "oppo-${{ github.run_number }}" out/*.apk --title "Tieu Boi ${{ github.run_number }}" --notes "Ban cho Oppo ColorOS noi dia"
