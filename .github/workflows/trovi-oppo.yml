@@ -1,0 +1,49 @@
+name: Build Trovi Oppo
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Android SDK
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;34.0.0" "platforms;android-34" > /dev/null
+      - name: Sua cho Oppo
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          S='src/io/github/mrshin0212/trovi/'
+          def sub(f, old, new):
+              p=pathlib.Path(f); t=p.read_text(encoding='utf-8')
+              assert old in t, (f, old)
+              p.write_text(t.replace(old,new), encoding='utf-8')
+          a=S+'core/VivoAssistant.java'
+          sub(a,'"com.vivo.agent", "com.vivo.ai.copilot"','"com.heytap.speechassist", "com.coloros.speechassist"')
+          sub(a,'if (PACKAGES.contains(pkg)) return true;','''if (PACKAGES.contains(pkg)) return true;
+                  if ((pkg.startsWith("com.heytap.") || pkg.startsWith("com.coloros.")) && label != null
+                          && (label.contains("小布") || label.contains("Breeno"))) return true;''')
+          m='AndroidManifest.xml'
+          sub(m,'<package android:name="com.vivo.agent" />','<package android:name="com.heytap.speechassist" />')
+          sub(m,'<package android:name="com.vivo.ai.copilot" />','<package android:name="com.coloros.speechassist" />')
+          sub(m,'android:versionName="1.7"','android:versionName="1.7-oppo"')
+          sub(S+'core/VoiceSetup.java','“Hi, Jovi”','“小布小布”')
+          v=S+'VoiceActivity.java'
+          sub(v,'"Tối ưu vivo"','"Tối ưu Oppo"')
+          sub(v,'"Tìm Trovi, bật 允许后台高耗电"','"Vào Pin (耗电管理), bật 允许完全后台行为"')
+          sub(v,'"Tìm Trovi, bật 自启动"','"Bật 允许自启动 cho Trovi"')
+          c='test/CoreTest.java'
+          sub(c,'Hi, Jovi','小布小布')
+          sub(c,'"com.vivo.agent", ""','"com.heytap.speechassist", ""')
+          sub(c,'"com.vivo.ai.copilot", ""','"com.coloros.speechassist", ""')
+          PY
+      - name: Dung APK
+        run: bash build.sh
+      - name: Dang APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "oppo-${{ github.run_number }}" out/*.apk --title "Trovi Oppo ${{ github.run_number }}" --notes "Ban cho Oppo ColorOS noi dia"
